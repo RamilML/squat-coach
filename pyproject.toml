@@ -3,12 +3,17 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "blunder-radar"
+name = "squat-coach"
 version = "0.1.0"
-description = "Предсказывает, в каких шахматных позициях ошибётся человек заданного рейтинга"
+description = "Считает приседания и оценивает их глубину через камеру"
 readme = "README.md"
-requires-python = ">=3.11"
-dependencies = []
+requires-python = ">=3.12"
+dependencies = [
+    "mediapipe>=1.5,<2",
+    "numpy",
+    "opencv-contrib-python",
+    "pillow",
+]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
