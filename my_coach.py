@@ -19,6 +19,9 @@ options = vision.PoseLandmarkerOptions(
 )
 model = vision.PoseLandmarker.create_from_options(options)
 time_ms = 0
+
+count = 0
+stage = 'up'
 while True:
     
     ok, frame = camera.read()
@@ -41,7 +44,13 @@ while True:
         ankle = np.array([points[27].x * width, points[27].y * height])
         if points[25].visibility > 0.5 and points[27].visibility > 0.5:
             angle = get_angle(hip, knee, ankle)
+            if stage == "up" and angle < 100:
+                stage = 'down'
+            elif stage == 'down' and angle > 160:  # были внизу и выпрямились
+                stage = 'up'
+                count +=1
             cv2.putText(frame, f"{angle:.0f}", (50, 100), cv2.FONT_HERSHEY_SIMPLEX, 3, (0, 255, 0), 5)
+    cv2.putText(frame, f"Count: {count}", (50, 200), cv2.FONT_HERSHEY_SIMPLEX, 2, (255, 255, 255), 4)
     cv2.imshow("Coach", frame)
     key = cv2.waitKey(1)
     if key == ord("q"):
